@@ -1,5 +1,7 @@
 # 💱 Currency Converter
 
+**[Live Demo](https://rananirav07.github.io/currency-converter/)**
+
 A responsive currency converter built with HTML, CSS, and JavaScript. It uses a daily USD-based rate table to calculate conversions between supported currencies.
 
 ## Features
