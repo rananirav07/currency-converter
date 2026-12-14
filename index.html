@@ -3,46 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Currency Convertor</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="theme-color" content="#fbf5fa">
+    <title>Currency Converter</title>
     <link rel="stylesheet" href="style.css">
+    <script src="currency-list.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h2>Currency Convertor</h2>
-        <form>
-            <div class="amount">
-            <h3>Enter Amount</h3>
-            <input  value="" type="text">
+    <main class="app">
+        <header class="masthead">
+            <div class="brand-icon" aria-hidden="true">⇄</div>
+            <div>
+                <h1>Currency Converter</h1>
+                <p>Compare currencies using daily exchange rates.</p>
             </div>
-            <div class="dropdown">
-                <div class="from">
-                    <p>FROM</p>
-                    <div class="select-container">
-                        <img src="https://flagsapi.com/US/flat/64.png" />
-                        <select class="form">
-                           
-                        </select>
+        </header>
+        <div class="layout">
+            <form class="converter" aria-label="Convert currency" novalidate>
+                <label for="amount">Amount</label>
+                <input id="amount" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" value="1" required aria-describedby="amount-error">
+                <p id="amount-error" role="alert" hidden></p>
+
+                <div class="currency-pair">
+                    <div>
+                        <label for="from">From</label>
+                        <select id="from" aria-describedby="from-name"></select>
+                        <p id="from-name"></p>
+                    </div>
+                    <button type="button" id="swap" aria-label="Swap currencies" title="Swap currencies">⇄</button>
+                    <div>
+                        <label for="to">To</label>
+                        <select id="to" aria-describedby="to-name"></select>
+                        <p id="to-name"></p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right-arrow-left"></i>
-                <div class="to">
-                    <p>TO</p>
-                    <div class="select-container">
-                        <img src="https://flagsapi.com/IN/flat/64.png" /> 
-                        <select class="to">
-                            
-                        </select>
-                    </div>
+                <button class="primary">Convert</button>
+                <fieldset class="popular">
+                    <legend>Popular pairs</legend>
+                    <button type="button" data-from="USD" data-to="INR">USD → INR</button>
+                    <button type="button" data-from="EUR" data-to="USD">EUR → USD</button>
+                    <button type="button" data-from="GBP" data-to="EUR">GBP → EUR</button>
+                </fieldset>
+            </form>
+
+            <section class="result" aria-labelledby="result-title">
+                <div class="result-header">
+                    <h2 id="result-title">Conversion result</h2>
+                    <button type="button" id="refresh">Refresh rates</button>
                 </div>
+                <div class="result-main">
+                    <p id="conversion-input" hidden></p>
+                    <p id="converted" hidden></p>
+                    <p id="conversion-status" role="status">Loading exchange rates…</p>
+                </div>
+                <div id="rate-details" hidden>
+                    <p id="unit-rate"></p>
+                    <p id="rate-date"></p>
+                    <button type="button" id="copy">Copy conversion</button>
+                </div>
+            </section>
+        </div>
+
+        <section class="history" aria-labelledby="history-title">
+            <div class="history-header">
+                <h2 id="history-title">Recent conversions</h2>
+                <button type="button" id="clear-history" hidden>Clear history</button>
             </div>
-            <p id="msg"></p>
-            <button type="submit">Get Exchange Rate</button>
-        </form>
-    </div>
-    <script src="country-list.js"></script>
-    <script src="script.js"></script>
-    
-    
+            <p id="history-empty">Your conversions will appear here.</p>
+            <ul id="history-list"></ul>
+        </section>
+        <footer>Rates from the <a href="https://github.com/fawazahmed0/exchange-api">Currency API</a>. Rates are indicative.</footer>
+        <noscript><p>Enable JavaScript to convert currencies.</p></noscript>
+    </main>
 </body>
 </html>

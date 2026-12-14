@@ -1,18 +1,14 @@
 # 💱 Currency Converter
 
-A responsive Currency Converter web application built using **HTML**, **CSS**, and **JavaScript**. The application allows users to convert one currency to another using real-time exchange rates fetched from an external API.
+A responsive currency converter built with HTML, CSS, and JavaScript. It uses a daily USD-based rate table to calculate conversions between supported currencies.
 
----
+## Features
 
-## 🚀 Features
-
-- Convert between multiple international currencies
-- Real-time exchange rate updates
-- User-friendly and responsive interface
-- Swap currencies easily
-- Input validation and error handling
-
----
+- Currency swap, popular pairs, decimal amounts, and conversion results you can copy.
+- Exchange-rate date and per-unit rate with every result.
+- Recent conversions saved in the current browser. Select a history entry to convert that amount and pair again using the current rates.
+- Refresh Rates requests a new table. If the API and its mirror are unavailable, the converter uses the last saved table and labels those results.
+- Same-currency conversions work without an API request.
 
 ## 🛠️ Technologies Used
 
@@ -30,7 +26,7 @@ currency-converter
 │── index.html
 │── style.css
 │── script.js
-│── images/
+│── currency-list.js
 └── README.md
 ```
 
@@ -48,7 +44,7 @@ No additional installation is required.
 
 ---
 
-## 📸 Screenshots
+## 📸 Original screenshots
 
 ### Home Page
 
@@ -68,7 +64,6 @@ No additional installation is required.
 
 - Dark Mode
 - Searchable currency list
-- Currency conversion history
 - Favorite currencies
 - Improved UI animations
 
